@@ -21,6 +21,7 @@ function Dashboard() {
 
   return (
     <div className="dashboard-container">
+      <Chatbot />
       {/* Sidebar */}
       <aside className="sidebar">
         <div className="sidebar-header">
