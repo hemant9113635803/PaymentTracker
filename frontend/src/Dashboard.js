@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Chatbot from './Chatbot';
 import './Dashboard.css';
 
 function Dashboard() {
