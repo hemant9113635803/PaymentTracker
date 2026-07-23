@@ -1,6 +1,13 @@
-Backend (Spring Boot)
+# Payment Validation Agent
 
-cd backend
-mvn spring-boot:run
+Phase 1.1 bootstrap.
 
-API example: GET /api/hello
+## Run
+
+```bash
+python -m venv .venv
+pip install -r requirements.txt
+python run.py
+```
+
+`app.main` will be added in Phase 1.3.

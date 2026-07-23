@@ -1,0 +1,1 @@
+Merge this app/domain folder into the existing project.

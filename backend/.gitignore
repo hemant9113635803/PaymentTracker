@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.log
+.env
+.idea/
+.vscode/
+.pytest_cache/
+logs/
+*.xlsx
+*.csv
+dist/
+build/
+.coverage
+htmlcov/
+.venv/
+venv/
+.DS_Store

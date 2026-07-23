@@ -1,0 +1,41 @@
+Tables
+---------
+Payments_History - contains historical records. we maintain only the last payment record and clear previous records, while inserting new valid payment record to this table.
+Payments - This contains the live payments any unresolved payments or future payments which is to be processed by the agent. Once a payment record is identified as valid, it will be moved to payments_history table.
+ReferenceRates - contains the reference rate from the source rate system. will be updated in realtime to maintain the latest rate.
+
+
+Column R in Payments excel sheet is just added for reference.
+We can add 3 more columns in the Payments table.
+Processed,Category
+
+
+Logic:
+---------
+Agent should read the data available in the payments table - records with processed Empty or N. It should process each record with the rules and identify if it has payment discrepancy. 
+If yes, it will mark the records as F(Failed) and will populate the issue category in the Category table( Category values will be Duplicate, Missed, Wrong).
+If no, it will be moved to the payment history table.
+
+Records available in the Payments table with Processed = F, will be displayed in the UI. 
+
+
+
+Rules:
+---------
+Duplicate Payment:
+Derived from records in Payment_History.xls file.
+If the difference between TradeId's last payment date(from Payment_History.xls file) and new payment date(from Payments.xls file) is less than the Paycycle period with same payment Type and same PayReceive field, consider it as duplicate payment.
+
+Missed Payment:
+Derived from records in Payment_History.xls file.
+If there is no payment for the trade(no entry available in the from Payments.xls file), but based on historical records, there should be a payment on this particular payment date, based on the paycycle date for same PayReceive field, consider it as missed payment. Difference between last paymentdate(in from Payment_History.xls file) and today's date is more than the payCycle period. Add a buffer of 7 days before and after the payday field of the trade.
+
+
+Wrong Payment:
+Derived from records in from Payments.xls file.
+1. If the InterestRate for a particular payment record doesn't match with the rate available from Payments.xls file for that particular Index, Ccy, Tenor, Date(FixingDate field in payments table, Date field  from Payments.xls file), consider it as a wrong payment.
+
+
+
+
+
